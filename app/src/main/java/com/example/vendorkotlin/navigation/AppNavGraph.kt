@@ -9,8 +9,12 @@ import com.example.vendorkotlin.ui.screens.OnboardingScreen
 import com.example.vendorkotlin.ui.screens.OtpScreen
 import com.example.vendorkotlin.ui.screens.SplashScreen
 
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.vendorkotlin.viewmodel.LoginViewModel
+
 @Composable
 fun AppNavGraph(navController: NavHostController) {
+    val authViewModel: LoginViewModel = viewModel()
     NavHost(
         navController = navController,
         startDestination = Screen.Splash.route
@@ -22,10 +26,10 @@ fun AppNavGraph(navController: NavHostController) {
             OnboardingScreen(navController = navController)
         }
         composable(Screen.Login.route) {
-            LoginScreen(navController = navController)
+            LoginScreen(navController = navController, viewModel = authViewModel)
         }
         composable(Screen.Otp.route) {
-            OtpScreen(navController = navController)
+            OtpScreen(navController = navController, viewModel = authViewModel)
         }
     }
 }
