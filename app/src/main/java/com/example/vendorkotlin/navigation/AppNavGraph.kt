@@ -4,6 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.example.vendorkotlin.ui.screens.BusinessAddressScreen
+import com.example.vendorkotlin.ui.screens.BusinessSetupScreen
 import com.example.vendorkotlin.ui.screens.LoginScreen
 import com.example.vendorkotlin.ui.screens.OnboardingScreen
 import com.example.vendorkotlin.ui.screens.OtpScreen
@@ -30,6 +32,12 @@ fun AppNavGraph(navController: NavHostController) {
         }
         composable(Screen.Otp.route) {
             OtpScreen(navController = navController, viewModel = authViewModel)
+        }
+        composable(Screen.BusinessSetup.route) {
+            BusinessSetupScreen(navController = navController)
+        }
+        composable(Screen.BusinessAddress.route) {
+            BusinessAddressScreen(navController = navController)
         }
     }
 }

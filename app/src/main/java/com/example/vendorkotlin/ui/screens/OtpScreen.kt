@@ -15,6 +15,7 @@ import androidx.navigation.NavController
 import com.example.vendorkotlin.R
 import com.example.vendorkotlin.core.AppColors
 import com.example.vendorkotlin.core.AppDimensions
+import com.example.vendorkotlin.navigation.Screen
 import com.example.vendorkotlin.ui.components.AppButton
 import com.example.vendorkotlin.ui.components.OtpTextField
 
@@ -38,10 +39,9 @@ fun OtpScreen(
     LaunchedEffect(loginState) {
         when (loginState) {
             is LoginState.OtpSuccess -> {
-                scope.launch {
-                    snackbarHostState.showSnackbar((loginState as LoginState.OtpSuccess).message)
-                    viewModel.resetState()
-                    // Stay on screen or navigate as needed
+                viewModel.resetState()
+                navController.navigate(Screen.BusinessSetup.route) {
+                    popUpTo(Screen.Login.route) { inclusive = true }
                 }
             }
             is LoginState.Error -> {
